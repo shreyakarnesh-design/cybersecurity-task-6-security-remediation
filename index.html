@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Remediation Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">SECURE<span>FIX</span></h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#dashboard" class="active">🏠 Dashboard</a>
+
+        <a href="#vulnerabilities">🛡 Vulnerabilities</a>
+
+        <a href="#remediation">🔧 Remediation Controls</a>
+
+        <a href="#checklist">📋 Security Checklist</a>
+
+        <a href="#reports">📊 Reports</a>
+
+        <div class="sidebar-bottom">
+
+            <button onclick="logout()" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Security Remediation Dashboard</h2>
+
+                <p>Secure Development & Vulnerability Management System</p>
+
+            </div>
+
+            <div class="admin">
+                🟢 Admin
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard">
+
+            <h2>Dashboard Overview</h2>
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <h3>Total Vulnerabilities</h3>
+
+                    <h1 id="totalVulnerabilities">5</h1>
+
+                    <p>Identified security issues</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>Pending Tasks</h3>
+
+                    <h1 id="pendingTasks">0</h1>
+
+                    <p>Tasks waiting for action</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>In Progress</h3>
+
+                    <h1 id="progressTasks">0</h1>
+
+                    <p>Currently fixing</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>Completed</h3>
+
+                    <h1 id="completedTasks">0</h1>
+
+                    <p>Successfully completed</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VULNERABILITIES -->
+
+        <section id="vulnerabilities" class="content-section">
+
+            <h2>Vulnerability Management</h2>
+
+            <p class="description">
+                Identify and manage common application security vulnerabilities.
+            </p>
+
+            <div class="vulnerability-grid">
+
+                <div class="vulnerability-card">
+
+                    <h3>SQL Injection</h3>
+
+                    <p>
+                        Attackers may manipulate database queries
+                        through unsafe input.
+                    </p>
+
+                    <span class="high">HIGH RISK</span>
+
+                </div>
+
+
+                <div class="vulnerability-card">
+
+                    <h3>Cross-Site Scripting</h3>
+
+                    <p>
+                        Malicious scripts may execute in a user's browser.
+                    </p>
+
+                    <span class="high">HIGH RISK</span>
+
+                </div>
+
+
+                <div class="vulnerability-card">
+
+                    <h3>Weak Authentication</h3>
+
+                    <p>
+                        Weak login protection can expose user accounts.
+                    </p>
+
+                    <span class="medium">MEDIUM RISK</span>
+
+                </div>
+
+
+                <div class="vulnerability-card">
+
+                    <h3>Data Exposure</h3>
+
+                    <p>
+                        Sensitive information may be exposed
+                        without proper protection.
+                    </p>
+
+                    <span class="high">HIGH RISK</span>
+
+                </div>
+
+
+                <div class="vulnerability-card">
+
+                    <h3>Security Misconfiguration</h3>
+
+                    <p>
+                        Incorrect application settings can create security risks.
+                    </p>
+
+                    <span class="medium">MEDIUM RISK</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REMEDIATION CONTROLS -->
+
+        <section id="remediation" class="content-section">
+
+            <h2>Remediation Controls</h2>
+
+            <p class="description">
+                Select a security task and update its remediation status.
+            </p>
+
+            <div class="remediation-list">
+
+                <div class="remediation-item">
+
+                    <div>
+                        <h3>SQL Injection Prevention</h3>
+                        <p>Use parameterized queries and input validation.</p>
+                    </div>
+
+                    <select onchange="updateTask(0, this.value)">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+
+                <div class="remediation-item">
+
+                    <div>
+                        <h3>XSS Protection</h3>
+                        <p>Apply output encoding and Content Security Policy.</p>
+                    </div>
+
+                    <select onchange="updateTask(1, this.value)">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+
+                <div class="remediation-item">
+
+                    <div>
+                        <h3>Authentication Security</h3>
+                        <p>Use strong password hashing and secure sessions.</p>
+                    </div>
+
+                    <select onchange="updateTask(2, this.value)">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+
+                <div class="remediation-item">
+
+                    <div>
+                        <h3>Data Protection</h3>
+                        <p>Encrypt sensitive information and restrict access.</p>
+                    </div>
+
+                    <select onchange="updateTask(3, this.value)">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+
+                <div class="remediation-item">
+
+                    <div>
+                        <h3>Security Configuration</h3>
+                        <p>Disable unnecessary services and secure configurations.</p>
+                    </div>
+
+                    <select onchange="updateTask(4, this.value)">
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY CHECKLIST -->
+
+        <section id="checklist" class="content-section">
+
+            <h2>Secure Development Checklist</h2>
+
+            <p class="description">
+                Check the security controls completed during development.
+            </p>
+
+            <div class="checklist-box">
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Use strong authentication and authorization.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Validate all user inputs.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Prevent SQL Injection attacks.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Implement Cross-Site Scripting protection.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Encrypt sensitive data.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Store passwords using secure hashing.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Protect API keys and secret credentials.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Enable secure error handling.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Perform regular vulnerability scanning.
+                </label>
+
+                <label>
+                    <input type="checkbox" class="check-item">
+                    Review security updates and dependencies.
+                </label>
+
+                <div class="progress-area">
+
+                    <h3>Checklist Progress</h3>
+
+                    <div class="progress-bar">
+
+                        <div id="progressFill"></div>
+
+                    </div>
+
+                    <p id="progressText">0% Completed</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+
+        <section id="reports" class="content-section">
+
+            <h2>Security Reports</h2>
+
+            <div class="report-box">
+
+                <h3>Remediation Summary</h3>
+
+                <p>Total Tasks: <span id="reportTotal">5</span></p>
+
+                <p>Pending: <span id="reportPending">5</span></p>
+
+                <p>In Progress: <span id="reportProgress">0</span></p>
+
+                <p>Completed: <span id="reportCompleted">0</span></p>
+
+                <button onclick="generateReport()" class="report-btn">
+                    Generate Report
+                </button>
+
+                <p id="reportMessage"></p>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            Security Remediation Framework | Task 6
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
